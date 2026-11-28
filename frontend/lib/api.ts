@@ -1,4 +1,5 @@
-const API_BASE_URL = "http://127.0.0.1:8000";
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;
 
 export async function apiRequest<T>(
   endpoint: string,
@@ -17,7 +18,6 @@ export async function apiRequest<T>(
 
   if (!response.ok) {
     const errorData = await response.text();
-
     throw new Error(
       errorData || `API request failed with status ${response.status}`
     );
